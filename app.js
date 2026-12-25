@@ -10,7 +10,7 @@
   'use strict';
   var EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
   var CONSENT_VERSION = '2026-11-13-0905-abuela-provisional';
-  var CONTACT = 'daniel@suarezsa.com';
+  var CONTACT = 'hola@daidapartners.com';
   var CONFIG = window.DAIDA_CUENTOS_CONFIG;
   var STATIC_MODE = !!CONFIG;
 
@@ -191,6 +191,14 @@
     button.disabled = true;
     button.textContent = 'Enviando...';
 
+    // Publicación 25/12/2026: el servidor de pruebas aún no acepta el envío por fetch
+    // desde otro dominio (text/plain + CORS de la PR #67 sin desplegar). Mientras tanto,
+    // en modo estático se envía el formulario normal del navegador al servidor de la empresa,
+    // que lo guarda y muestra la página de gracias.
+    if (STATIC_MODE && String(CONFIG.formEndpoint || '').trim()) {
+      HTMLFormElement.prototype.submit.call(form);
+      return;
+    }
     var sending = STATIC_MODE ? sendStatic(kind, data) : sendServer(form, data);
     sending
       .then(function (r) {

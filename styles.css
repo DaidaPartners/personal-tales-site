@@ -35,6 +35,8 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   overflow-x: hidden;
+  /* Con letra muy grande, una palabra que no cabe en la línea se parte en vez de salirse de la pantalla; las que caben no se tocan (R-031). */
+  overflow-wrap: break-word;
 }
 
 img, svg { max-width: 100%; display: block; }
@@ -59,12 +61,13 @@ p { margin: 0 0 1em; }
 
 /* Barra superior */
 .topbar {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap;
   padding: 12px 16px; max-width: 1080px; margin: 0 auto;
 }
 .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--night); font-family: var(--serif); font-weight: 700; font-size: 1.1rem; }
 .brand em { font-style: italic; font-weight: 400; color: var(--ink-soft); }
-.topbar-link { font-size: .95rem; white-space: nowrap; }
+/* Con letra grande el enlace pasa a la línea de abajo en vez de salirse de la pantalla (Toni/Abuela, scroll lateral a 150 y 200 %). */
+.topbar-link { font-size: .95rem; white-space: normal; overflow-wrap: break-word; max-width: 100%; }
 @media (max-width: 380px) { .brand em { display: none; } }
 
 /* Botones */
@@ -273,12 +276,13 @@ input:focus, select:focus, textarea:focus { border-color: var(--night-2); outlin
    la fila entera (casilla + texto) mide al menos 44 px de alto. */
 .field-check { min-height: 44px; }
 
-/* Texto legal y de ayuda en el ordenador: 16 px (mínimo pedido: 15 px). */
+/* Texto legal y de ayuda en el ordenador: 16 px (mínimo pedido: 15 px). Con la letra del navegador más grande crece con ella
+   (max(1rem, 16px): a 150 % son 24 px y a 200 %, 32 px; Toni C4, 8/12). */
 @media (min-width: 860px) {
-  .small, .layer1, .hint, .field-error, .field-check label, .footer { font-size: 16px; }
+  .small, .layer1, .hint, .field-error, .field-check label, .footer { font-size: max(1rem, 16px); }
 }
 .eyebrow { font-size: max(.9375rem, 15px); }
-@media (min-width: 860px) { .eyebrow { font-size: 16px; } }
+@media (min-width: 860px) { .eyebrow { font-size: max(1rem, 16px); } }
 
 /* Pase Abuela 12/11 17:07 */
 /* Causa del ~12 px en el ordenador: casi todo el texto va en rem, y 1rem es el tamaño de letra
@@ -289,7 +293,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--night-2); outlin
 html { font-size: max(100%, 16px); }
 /* Etiquetas («Pronto»…): .78rem eran 12,5 px incluso con la raíz en 16 px. */
 .tag { font-size: max(.9375rem, 15px); }
-@media (min-width: 860px) { .tag, .topbar-link { font-size: 16px; } }
+@media (min-width: 860px) { .tag, .topbar-link { font-size: max(1rem, 16px); } }
 
 /* Texto legal de derechos plegado: empieza cerrado; la frase llana queda visible encima. */
 .legal-details { margin: 0 0 1em; border: 2px solid #e6dcc6; border-radius: 12px; background: #fff; }
@@ -372,7 +376,7 @@ main a:not(.btn) {
 .mail-choices { border: 2px solid #e6dcc6; border-radius: 14px; padding: 12px 14px 4px; margin: 0 0 16px; }
 .mail-choices-title { font-weight: 700; margin: 0 0 .4em; font-size: max(1rem, 16px); }
 .mail-launch { margin: 0 0 .6em; font-size: max(.9375rem, 15px); }
-@media (min-width: 860px) { .mail-launch { font-size: 16px; } }
+@media (min-width: 860px) { .mail-launch { font-size: max(1rem, 16px); } }
 .mail-choices .field-check { margin-bottom: 8px; }
 
 /* 6) /opinion/: la pista «Si nos dejas tu correo…» va pegada a su casilla, en el mismo recuadro. */
@@ -405,3 +409,32 @@ main a:not(.btn) {
   .field:not(.field-check) > label,
   .field:not(.field-check) > label .optional { font-size: max(1rem, 16px); }
 }
+
+/* Letra muy grande y zoom al 200 % (ancho CSS de 160 a 195 px): las cajas pueden encogerse y nada se sale de la pantalla.
+   Un grid o un flex no se encoge por debajo de su contenido más largo salvo que se diga con min-width: 0. */
+.steps { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.step, .brand, .brand span, .field, .field-check > *, .topbar > * { min-width: 0; }
+.field-check { grid-template-columns: 44px minmax(0, 1fr); }
+.checks { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .checks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.price { max-width: 100%; }
+.field label, .field label .optional { max-width: 100%; box-sizing: border-box; }
+.btn, .eyebrow, summary, .timeline li, .timeline li > * { overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
+.timeline { grid-template-columns: minmax(0, 1fr); }
+.field label, .field-check label, .field .optional, .hint, .field-error, .consent-line { overflow-wrap: anywhere; }
+.hp label { overflow-wrap: normal; }
+
+/* Pantalla privada «Lista de espera» (/admin/lista), solo para el equipo. */
+  .admin { max-width: 1080px; margin: 0 auto; padding: 16px; }
+  .admin label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .admin, .admin * { box-sizing: border-box; }
+  .admin input { display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 44px; font: inherit; padding: 8px 10px; }
+  .admin h1, .admin h2, .admin p, .admin label { overflow-wrap: anywhere; }
+  .admin .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .admin .acciones .btn { min-height: 44px; }
+  .tabla { overflow-x: auto; max-width: 100%; margin-top: 12px; }
+  .tabla table { border-collapse: collapse; width: 100%; background: #fff; }
+  .tabla th, .tabla td { text-align: left; padding: 8px; border-bottom: 1px solid #e3d7bd; vertical-align: top; overflow-wrap: anywhere; }
+  .ficha { background: #fff; border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+  .ficha p { margin: 4px 0; overflow-wrap: anywhere; }

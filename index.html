@@ -6,16 +6,17 @@
   <title>Personal Tales · cuentos personalizados</title>
   <meta name="description" content="Cuentos con tu voz en los que sale tu hijo y que crecen con él. Apúntate a la lista de espera.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#fbf6ec">
+  <meta name="theme-color" content="#0f1b3d">
   <meta property="og:title" content="Personal Tales · cuentos personalizados">
   <meta property="og:site_name" content="Personal Tales">
   <meta property="og:description" content="Cuentos con tu voz en los que sale tu hijo y que crecen con él.">
-  <meta property="og:image" content="assets/hero.jpg">
+  <meta property="og:image" content="assets/heroe.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/hero-640.webp" media="(max-width: 700px)" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=a85f383d29">
+  <link rel="preload" as="image" href="assets/heroe-640.webp" media="(max-width: 700px)" type="image/webp">
+  <link rel="preload" as="font" href="assets/fonts/bangers.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=afc2672aee">
   <script src="config.js"></script>
-  <script src="app.js?v=606b286c11" defer></script>
+  <script src="app.js?v=11386404c3" defer></script>
 </head>
 <body>
   <a class="skip" href="#lista">Saltar a la lista de espera</a>
@@ -29,21 +30,27 @@
   </header>
 
   <main>
-    <!-- 1. Cabecera -->
+    <!-- 1. Cabecera (estilo cómic de superhéroes de la presentación «Personal Tales · Héroes», 25/12/2026) -->
     <section class="hero">
-      <picture class="hero-img">
-        <source type="image/webp" media="(max-width: 700px)" srcset="assets/hero-640.webp">
-        <source type="image/webp" srcset="assets/hero.webp">
-        <img src="assets/hero.jpg" width="1280" height="720"
-             alt="Dibujo en acuarela de la misma niña en tres edades: de bebé mira un cuento entre estrellas, de pequeña lee junto a un dragón amable bajo la luna y de mayor sonríe con un libro abierto. Un hilo dorado une las tres escenas.">
-      </picture>
-      <div class="hero-text wrap">
-        <p class="eyebrow">Muy pronto · Lista de espera</p>
-        <h1>Cuentos con tu voz en los que sale tu hijo y que crecen con él</h1>
-        <p class="lead">Cuentos para hablar en casa de los miedos, el cole, los celos o la llegada de un hermanito. Tu historia, contada con tu voz.</p>
-        <p class="not-yet"><strong>Todavía no se pueden encargar cuentos.</strong> Ahora solo puedes apuntarte a la lista de espera.</p>
-        <a class="btn btn-big" href="#lista">Apuntarme a la lista de espera</a>
-        <p class="small hero-note">Apuntarse es gratis. Cuando se pueda encargar, te escribimos un correo para que encargues el tuyo.</p>
+      <div class="hero-grid wrap">
+        <div class="hero-text">
+          <p class="eyebrow">¡¡Misión!! · Muy pronto · Lista de espera</p>
+          <h1><span class="boom" aria-hidden="true">¡Misión!</span>Cada reto de tu hijo se convierte en una misión, y él es el héroe</h1>
+          <p class="boca">Cuentos con tu voz en los que sale tu hijo y que crecen con él.</p>
+          <p class="lead">Cuentos para hablar en casa de los miedos, el cole, los celos o la llegada de un hermanito. Tu historia, contada con tu voz.</p>
+          <p class="not-yet"><strong>Todavía no se pueden encargar cuentos.</strong> Ahora solo puedes apuntarte a la lista de espera.</p>
+          <a class="btn btn-big" href="#lista">Apuntarme a la lista de espera</a>
+          <p class="small hero-note">Apuntarse es gratis. Cuando se pueda encargar, te escribimos un correo para que encargues el tuyo.</p>
+        </div>
+        <figure class="hero-img vineta">
+          <picture>
+            <source type="image/webp" media="(max-width: 700px)" srcset="assets/heroe-640.webp">
+            <source type="image/webp" srcset="assets/heroe.webp">
+            <img src="assets/heroe.webp" width="720" height="720"
+                 alt="Dibujo de cómic: un niño disfrazado de superhéroe, con antifaz rojo y capa, sale volando de un libro abierto entre estrellas y rayos de colores.">
+          </picture>
+          <figcaption class="sello" aria-hidden="true">¡Tu hijo es el héroe!</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -51,6 +58,14 @@
     <section class="section wrap" id="tu-voz" aria-labelledby="como">
       <h2 id="como">Así se hace tu cuento, en 3 pasos</h2>
       <p class="lead">Solo necesitas un móvil.</p>
+      <figure class="vineta vineta-ancha">
+        <picture>
+          <source type="image/webp" media="(max-width: 700px)" srcset="assets/familia-640.webp">
+          <source type="image/webp" srcset="assets/familia.webp">
+          <img src="assets/familia.webp" width="1280" height="720" loading="lazy"
+               alt="Viñeta de cómic: una madre y un abuelo miran un móvil junto a un libro grande abierto; de sus páginas sale el niño vestido de superhéroe, plantando cara a un monstruo de sombra.">
+        </picture>
+      </figure>
       <ol class="steps">
         <li class="step">
           <span class="step-num" aria-hidden="true">1</span>
@@ -78,6 +93,14 @@
       <div class="wrap">
         <h2 id="crece">Tu hijo crece dentro de los cuentos</h2>
         <p class="lead">Los cuentos cambian a la vez que él. Los dibujos, las palabras y las frases se hacen mayores con su edad.</p>
+        <figure class="vineta vineta-ancha">
+          <picture>
+            <source type="image/webp" media="(max-width: 700px)" srcset="assets/crece-640.webp">
+            <source type="image/webp" srcset="assets/crece.webp">
+            <img src="assets/crece.webp" width="1280" height="720" loading="lazy"
+                 alt="Viñeta de cómic: el mismo héroe, cada vez más mayor, camina sobre un camino hecho de libros abiertos hacia un amanecer.">
+          </picture>
+        </figure>
         <ol class="timeline">
           <li><strong>2 años</strong><span>Dibujos sencillos y frases cortitas.</span></li>
           <li><strong>6 años</strong><span>Más aventura y palabras nuevas.</span></li>
@@ -141,7 +164,10 @@
           <!-- Casilla obligatoria (pase Abuela 13/11 09:05): solo edad y privacidad, en una frase llana. -->
           <div class="field field-check field-required">
             <label class="check-hit" for="consent"><input id="consent" name="consent" type="checkbox" required></label>
-            <label for="consent">Tengo más de 18 años y he leído <a href="privacidad/">cómo cuidáis mis datos</a>. <span class="optional">(Obligatoria)</span></label>
+            <div class="check-text">
+              <label for="consent">Tengo más de 18 años y he leído cómo cuidáis mis datos. <span class="optional">(Obligatoria)</span></label>
+              <a class="privacy-link" href="privacidad/">Leer cómo cuidáis mis datos</a>
+            </div>
             <p class="field-error" data-error-for="consent"></p>
           </div>
           <!-- Qué correos te mandamos: el aviso del lanzamiento (para eso te apuntas) y, aparte, las novedades opcionales. -->

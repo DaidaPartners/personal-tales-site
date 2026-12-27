@@ -170,6 +170,33 @@
     });
   }
 
+  // Envío desde la web estática sin cambiar de página (ver comentario en onSubmit).
+  function sendStaticSinSalir(kind, form, data) {
+    var endpoint = String(form.getAttribute('action') || CONFIG.formEndpoint || '').trim();
+    if (!endpoint) return Promise.resolve({ fallback: true });
+    var body = new URLSearchParams();
+    var els = form.elements;
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el.name || el.disabled) continue;
+      if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) continue;
+      if (el.type === 'submit' || el.type === 'button') continue;
+      body.append(el.name, el.value);
+    }
+    return fetch(endpoint, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: body.toString(),
+      credentials: 'omit'
+    }).then(function () {
+      // La respuesta es opaca: no se puede saber si el correo ya estaba. El mensaje vale para los dos casos.
+      return { ok: true, message: kind === 'waitlist'
+        ? '¡Gracias' + (data.name ? ', ' + data.name : '') + '! Hemos recibido tus datos. Ya estás en la lista de espera. Si ya te habías apuntado antes, no hace falta hacerlo otra vez.'
+        : '¡Gracias por tu opinión! Nos ayuda muchísimo.' };
+    });
+  }
+
   function onSubmit(event) {
     var form = event.currentTarget;
     var kind = form.getAttribute('data-form');
@@ -191,15 +218,15 @@
     button.disabled = true;
     button.textContent = 'Enviando...';
 
-    // Publicación 25/12/2026: el servidor de pruebas aún no acepta el envío por fetch
-    // desde otro dominio (text/plain + CORS de la PR #67 sin desplegar). Mientras tanto,
-    // en modo estático se envía el formulario normal del navegador al servidor de la empresa,
-    // que lo guarda y muestra la página de gracias.
-    if (STATIC_MODE && String(CONFIG.formEndpoint || '').trim()) {
-      HTMLFormElement.prototype.submit.call(form);
-      return;
-    }
-    var sending = STATIC_MODE ? sendStatic(kind, data) : sendServer(form, data);
+    // Arreglo del pase de Daida Abuela (25/12/2026, 15:05): antes, en modo estático, se enviaba
+    // el formulario normal del navegador y la persona salía de cuentos-dev hacia
+    // cuentos-que-crecen-dev.daidapartners.com/api/..., donde «Volver al inicio» llevaba a la web
+    // antigua con el correo personal. El servidor de pruebas publicado (1257b0e) todavía no manda
+    // cabeceras CORS, así que el navegador no deja leer la respuesta de un fetch entre dominios.
+    // Solución: se envían los mismos campos del formulario (application/x-www-form-urlencoded,
+    // petición simple) con fetch en modo «no-cors». El servidor los recibe y los guarda igual que
+    // con el envío normal, y la persona se queda en esta página y ve aquí el mensaje de gracias.
+    var sending = STATIC_MODE ? sendStaticSinSalir(kind, form, data) : sendServer(form, data);
     sending
       .then(function (r) {
         if (r.fallback) {

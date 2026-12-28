@@ -1,7 +1,7 @@
 # FEATURES · Personal Tales (web pública)
 
 Web estática publicada en https://cuentos-dev.daidapartners.com/ (GitHub Pages desde `main`).
-Mapa de pantallas y flujos. Actualizado el 25/12/2026 con el rediseño de estilo cómic de superhéroes.
+Mapa de pantallas y flujos. Actualizado el 25/12/2026 con el rediseño de estilo cómic de superhéroes y el 28/12/2026 con el aviso de alta solo si el servidor la guardó.
 
 ## Pantallas
 
@@ -22,9 +22,13 @@ Mapa de pantallas y flujos. Actualizado el 25/12/2026 con el rediseño de estilo
 ## Flujos
 
 1. **Apuntarse a la lista de espera** (`/`, sección `#lista`): correo obligatorio, nombre opcional, casilla obligatoria «Tengo más de 18 años y he leído cómo cuidáis mis datos» (el enlace «Leer cómo cuidáis mis datos» va en una línea aparte, fuera de la etiqueta de la casilla) y casilla opcional de novedades.
-   - Con JavaScript, el envío va a `https://cuentos-que-crecen-dev.daidapartners.com/api/waitlist` sin salir de la página; el mensaje de gracias aparece debajo del botón.
+   - Con JavaScript, el envío va a `https://cuentos-que-crecen-dev.daidapartners.com/api/waitlist` sin salir de la página, y la web lee lo que contesta el servidor.
+   - El aviso verde debajo del botón solo sale si el servidor confirma que guardó el alta: «¡Gracias…! Hemos recibido tus datos. Ya estás en la lista de espera.»
+   - Si el correo ya estaba apuntado, aviso verde amable: «Este correo ya estaba en la lista. ¡No hace falta que te apuntes otra vez!»
+   - Si el servidor falla, no se puede leer su respuesta o no hay conexión: aviso rojo «No hemos podido apuntarte. Prueba otra vez en un rato.» y se conservan los datos escritos.
+   - Para poder leer la respuesta, el servidor tiene que permitir el origen exacto `https://cuentos-dev.daidapartners.com`. Orden de publicación: primero el servidor, después esta web.
    - Sin JavaScript, el navegador envía el formulario normal y muestra la página de respuesta del servidor.
-2. **Dar opinión** (`/opinion/`): mismo comportamiento hacia `https://cuentos-que-crecen-dev.daidapartners.com/api/feedback`.
+2. **Dar opinión** (`/opinion/`): mismo comportamiento hacia `https://cuentos-que-crecen-dev.daidapartners.com/api/feedback`. El aviso verde «¡Gracias por tu opinión! Nos ayuda muchísimo.» solo sale si el servidor confirma que la guardó; si falla, aviso rojo «No hemos podido enviar tu opinión. Prueba otra vez en un rato.» y se conservan los datos escritos.
 3. **Contacto**: botones y enlaces a `hola@daidapartners.com`.
 
 ## Contacto

@@ -170,8 +170,15 @@
     });
   }
 
-  // Envío desde la web estática sin cambiar de página (ver comentario en onSubmit).
-  function sendStaticSinSalir(kind, form, data) {
+  // Envío desde la web estática sin cambiar de página, leyendo lo que contesta el servidor.
+  // El aviso verde solo sale si el servidor confirma que lo ha guardado.
+  var FALLO = {
+    waitlist: 'No hemos podido apuntarte. Prueba otra vez en un rato.',
+    opinion: 'No hemos podido enviar tu opinión. Prueba otra vez en un rato.'
+  };
+  var YA_ESTABA = 'Este correo ya estaba en la lista. ¡No hace falta que te apuntes otra vez!';
+
+  function sendStaticLeyendo(kind, form, data) {
     var endpoint = String(form.getAttribute('action') || CONFIG.formEndpoint || '').trim();
     if (!endpoint) return Promise.resolve({ fallback: true });
     var body = new URLSearchParams();
@@ -183,17 +190,34 @@
       if (el.type === 'submit' || el.type === 'button') continue;
       body.append(el.name, el.value);
     }
+    // application/x-www-form-urlencoded es una petición simple: no hay comprobación previa (OPTIONS).
+    // Sin credenciales. Para poder leer la respuesta, el servidor tiene que permitir el origen exacto de esta web.
     return fetch(endpoint, {
       method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', Accept: 'application/json' },
       body: body.toString(),
       credentials: 'omit'
-    }).then(function () {
-      // La respuesta es opaca: no se puede saber si el correo ya estaba. El mensaje vale para los dos casos.
-      return { ok: true, message: kind === 'waitlist'
-        ? '¡Gracias' + (data.name ? ', ' + data.name : '') + '! Hemos recibido tus datos. Ya estás en la lista de espera. Si ya te habías apuntado antes, no hace falta hacerlo otra vez.'
-        : '¡Gracias por tu opinión! Nos ayuda muchísimo.' };
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (json) {
+        // Correo repetido: el formulario normal recibe 409. No es un fallo para la persona.
+        if (kind === 'waitlist' && (res.status === 409 || (json && json.duplicate === true))) {
+          return { ok: true, keep: true, message: YA_ESTABA };
+        }
+        if (res.ok && json && json.ok === true) {
+          return { ok: true, message: kind === 'waitlist'
+            ? '¡Gracias' + (data.name ? ', ' + data.name : '') + '! Hemos recibido tus datos. Ya estás en la lista de espera.'
+            : '¡Gracias por tu opinión! Nos ayuda muchísimo.' };
+        }
+        // Datos que el servidor rechaza (400): se enseña su aviso junto al campo, y se conservan los datos.
+        if (res.status === 400 && json && json.error) {
+          return { ok: false, error: json.error, field: json.field };
+        }
+        // Fallo del servidor (500, 429...), respuesta que no se entiende o sin permiso para leerla.
+        return { ok: false, error: FALLO[kind] };
+      });
+    }, function () {
+      // Sin conexión, o el navegador no deja leer la respuesta.
+      return { ok: false, error: FALLO[kind] };
     });
   }
 
@@ -218,15 +242,11 @@
     button.disabled = true;
     button.textContent = 'Enviando...';
 
-    // Arreglo del pase de Daida Abuela (25/12/2026, 15:05): antes, en modo estático, se enviaba
-    // el formulario normal del navegador y la persona salía de cuentos-dev hacia
-    // cuentos-que-crecen-dev.daidapartners.com/api/..., donde «Volver al inicio» llevaba a la web
-    // antigua con el correo personal. El servidor de pruebas publicado (1257b0e) todavía no manda
-    // cabeceras CORS, así que el navegador no deja leer la respuesta de un fetch entre dominios.
-    // Solución: se envían los mismos campos del formulario (application/x-www-form-urlencoded,
-    // petición simple) con fetch en modo «no-cors». El servidor los recibe y los guarda igual que
-    // con el envío normal, y la persona se queda en esta página y ve aquí el mensaje de gracias.
-    var sending = STATIC_MODE ? sendStaticSinSalir(kind, form, data) : sendServer(form, data);
+    // Arreglo del pase de Daida Abuela (27/12/2026, punto 1): antes se enviaba con fetch en modo
+    // «no-cors» y la respuesta era opaca, así que si el servidor fallaba por dentro la web decía
+    // igualmente «¡Gracias!». Ahora se lee la respuesta y el aviso verde solo sale si el servidor
+    // confirma que lo ha guardado. Si falla, se avisa y se conservan los datos escritos.
+var sending = STATIC_MODE ? sendStaticLeyendo(kind, form, data) : sendServer(form, data);
     sending
       .then(function (r) {
         if (r.fallback) {

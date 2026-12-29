@@ -34,3 +34,10 @@ Mapa de pantallas y flujos. Actualizado el 25/12/2026 con el rediseño de estilo
 ## Contacto
 
 Único correo público: `hola@daidapartners.com`.
+
+## Textos de la lista de espera (Daida Abuela, 28/12/2026)
+
+- Si el correo se envía vacío, el aviso junto al campo dice «Escribe tu correo electrónico, por favor.». Si está escrito pero mal, sigue «Revisa el correo electrónico: parece que no está bien escrito.».
+- En «Resumen sencillo sobre tus datos» (portada y opinión), el primer derecho lleva un ejemplo para distinguirlo del segundo: «Pedir que no uséis mis datos: que dejemos de usarlos del todo, por ejemplo para no mandarte más avisos.»
+- El aviso «Esta web no usa cookies…» sale de los pies de la portada, de opinión y del aviso legal; se queda en Privacidad.
+- El estilo cómic de superhéroes no cambia.

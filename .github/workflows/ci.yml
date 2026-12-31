@@ -1,0 +1,46 @@
+# Comprobaciones de la web estática en cada PR y en main.
+# Mismo runner que DaidaPartners/cuentos-que-crecen: RelayRunner pide la máquina (Linux, ARM64).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  relay-test:
+    uses: relayrunner/actions/.github/workflows/relay.yml@v1
+    with:
+      os: linux
+      arch: arm64
+
+  test:
+    name: Comprobaciones de la web
+    needs: relay-test
+    runs-on: ${{ needs.relay-test.outputs.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node --version
+      - name: Preparar la web estática y ejecutar las comprobaciones
+        run: node scripts/check-site.mjs
+      - name: La web preparada está completa
+        run: |
+          test -f dist-static/index.html
+          test -f dist-static/opinion/index.html
+          test -f dist-static/privacidad/index.html
+          test -f dist-static/aviso-legal/index.html
+          test -f dist-static/404.html
+          test -f dist-static/.nojekyll
+          test -f dist-static/CNAME

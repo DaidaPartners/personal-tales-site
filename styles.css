@@ -601,6 +601,7 @@ h3 { font-family: var(--cond); font-weight: 800; text-transform: uppercase; lett
 .band-night h2 { color: var(--amarillo); text-shadow: 3px 3px 0 var(--tinta); }
 .band-night .lead, .band-night p { color: #fff; }
 .price { background: var(--amarillo); color: var(--tinta); border: 3px solid var(--tinta); box-shadow: 4px 4px 0 var(--tinta); border-radius: 6px; font-weight: 700; transform: rotate(-1deg); }
+.band-night .price { color: var(--tinta); } /* dentro de la banda noche, «.band-night p» lo ponía en blanco sobre amarillo (1,41:1); con tinta: 12,9:1 */
 
 /* Viñetas: pasos */
 .step, .card, .form, .waitlist-info, .summary, .checks li, .voice-steps li {

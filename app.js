@@ -45,7 +45,8 @@
   function validate(kind, data) {
     var errors = {};
     if (kind === 'waitlist') {
-      if (!EMAIL_RE.test(data.email)) errors.email = 'Revisa el correo electrónico: parece que no está bien escrito.';
+      if (!data.email) errors.email = 'Escribe tu correo electrónico, por favor.';
+      else if (!EMAIL_RE.test(data.email)) errors.email = 'Revisa el correo electrónico: parece que no está bien escrito.';
       if (data.name && data.name.length > 80) errors.name = 'El nombre es muy largo (máximo 80 letras).';
       if (!data.consent) errors.consent = 'Marca la casilla «Tengo más de 18 años y he leído cómo cuidáis mis datos» para poder apuntarte.';
     } else {
